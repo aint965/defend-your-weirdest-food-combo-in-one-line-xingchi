@@ -8,7 +8,7 @@ Entry for the [make.fun bounty "Defend Your Weirdest Food Combo in One Line"](ht
 
 ## The entry
 
-> Peanut butter on a hot dog sounds like a dare until the warm sausage melts it into a smoky, nutty sauce that makes mustard taste boring.
+> Peanut butter on a hot dog sounds like a dare until the warm sausage melts it into a creamy, nutty sauce that leaves mustard in the dust.
 
 ## How it works
 

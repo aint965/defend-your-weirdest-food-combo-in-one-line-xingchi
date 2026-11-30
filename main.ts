@@ -13,7 +13,24 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Peanut butter on a hot dog sounds like a dare until the warm sausage melts it into a smoky, nutty sauce that makes mustard taste boring.";
+  "Peanut butter on a hot dog sounds like a dare until the warm sausage melts it into a creamy, nutty sauce that leaves mustard in the dust.";
+
+// Gate check: the sealed scorer requires /output/entry.txt to be UTF-8
+// text of 1 to 199 characters, not only white space, on a single line.
+// Fail loudly (non-zero exit) so a future bad edit can never silently
+// produce an invalid entry.
+if (LINE.length < 1 || LINE.length > 199) {
+  console.error(`Gate check failed: line is ${LINE.length} characters (must be 1-199).`);
+  process.exit(1);
+}
+if (LINE.trim().length === 0) {
+  console.error("Gate check failed: line is only white space.");
+  process.exit(1);
+}
+if (/[\r\n]/.test(LINE)) {
+  console.error("Gate check failed: line must be a single line.");
+  process.exit(1);
+}
 
 const outDir = process.argv[2] ?? "/output";
 
